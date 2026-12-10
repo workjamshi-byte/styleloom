@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleLoom - Online Store</title>
+<link rel="shortcut icon" href="ico.png" type="image/x-icon">
+<meta name="description" content="Browse products and order through WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="products.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
+  <a class="brand" href="#/" id="brand"><img src="logo.png" alt="StyleLoom" style="max-height: 32px; display: inline-block; vertical-align: middle;"></a>
+  <form class="search" id="search-form" role="search"><input id="search" type="search" placeholder="Search products" aria-label="Search products"></form>
+  <nav class="nav" id="nav"><a href="#/">Shop</a><a href="#/" data-cat="__all">All products</a><a id="help-link" href="#" target="_blank" rel="noopener">Help on WhatsApp</a></nav>
+  <button class="cart-btn" id="cart-open" aria-label="Open cart">Cart <b id="cart-count">0</b></button>
+</header>
+
+<main>
+<section id="view-home">
+  <div class="hero"><div><h1 id="hero-title">Everyday things, chosen with care.</h1><p>Browse the collection and order in a few taps. We confirm every order on WhatsApp.</p><a class="btn primary" href="#shop-grid">Shop now</a></div><div class="hero-tiles" id="hero-tiles"></div></div>
+  <div class="wrap" id="shop-grid">
+    <div class="bar"><div class="chips" id="chips"></div><label class="sort">Sort <select id="sort"><option value="f">Featured</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="r">Top rated</option></select></label></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><h3>No products found</h3><p>Try a different search or category.</p><button class="btn" id="clear">Clear filters</button></div>
+  </div>
+</section>
+
+<section id="view-product" class="wrap" hidden></section>
+
+<section id="view-checkout" class="wrap" hidden>
+  <a class="back" href="#/" id="co-back">← Back</a>
+  <h1 class="page-title">Delivery details</h1>
+  <div class="co-layout">
+    <form id="co-form" novalidate>
+      <fieldset><legend>Contact</legend><div class="fg">
+        <div class="f full"><label for="name">Full name *</label><input id="name" autocomplete="name"><small></small></div>
+        <div class="f"><label for="phone">Phone number *</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile"><small></small></div>
+        <div class="f"><label for="alt">Alternate phone</label><input id="alt" type="tel" inputmode="numeric" placeholder="Optional"><small></small></div>
+        <div class="f full"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="Optional"><small></small></div>
+      </div></fieldset>
+      <fieldset><legend>Address</legend><div class="fg">
+        <div class="f full"><label for="house">House no. / Building name *</label><input id="house" autocomplete="address-line1"><small></small></div>
+        <div class="f full"><label for="road">Road name / Area / Colony *</label><input id="road" autocomplete="address-line2"><small></small></div>
+        <div class="f"><label for="pin">Pincode *</label><input id="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="6 digits"><small></small></div>
+        <div class="f"><label for="city">City *</label><input id="city" autocomplete="address-level2"><small></small></div>
+        <div class="f full"><label for="state">State *</label><select id="state" autocomplete="address-level1"><option value="">Select state</option></select><small></small></div>
+        <div class="f full"><label for="land">Nearby landmark</label><input id="land" placeholder="Optional"><small></small></div>
+        <div class="f full"><label for="ins">Delivery instructions</label><textarea id="ins" rows="2" placeholder="Optional"></textarea><small></small></div>
+      </div></fieldset>
+      <fieldset><legend>Payment *</legend>
+        <label class="pay"><input type="radio" name="pay" value="COD"><span><b>Cash on Delivery</b><em>Pay when your order arrives.</em></span></label>
+        <label class="pay"><input type="radio" name="pay" value="UPI"><span><b>Pay online with UPI</b><em>Scan the QR code with any UPI app.</em></span></label>
+        <small id="pay-err" class="err"></small>
+        <div class="pay-cod" id="pay-cod" hidden>You will pay the total amount in cash when the order is delivered.</div>
+        <div class="upi" id="upi" hidden>
+          <a href="upi-qr.png" target="_blank" rel="noopener" class="qr" title="Open larger"><img id="qr" src="upi-qr.png" alt="UPI payment QR code"></a>
+          <div><p><b>Scan the QR code using your UPI app to make the payment.</b></p><p class="muted">Amount to pay: <b id="upi-amt"></b>. Tap the QR to view it larger.</p>
+            <div class="upi-id" id="upi-id-row" hidden><code id="upi-id"></code><button type="button" class="btn sm" id="copy-upi">Copy</button></div>
+            <label for="upiref">UPI transaction ID / reference <span id="upiref-opt">(optional)</span></label><input id="upiref" placeholder="Enter if you have already paid"><small></small>
+            <p class="note">Payments are verified manually by the seller after your WhatsApp order is received. Choosing UPI or entering a reference does not confirm payment.</p></div>
+        </div>
+      </fieldset>
+      <p class="muted privacy">When you continue, your name, phone and address are included in a WhatsApp message to the seller. We do not store them on this site.</p>
+      <p class="missing" id="missing"></p>
+      <button class="btn primary wide" id="go" type="submit" disabled><span class="spin"></span><span id="go-label">Continue to WhatsApp</span></button>
+    </form>
+    <aside class="summary" id="summary"></aside>
+  </div>
+</section>
+
+<section id="view-done" class="wrap done" hidden>
+  <div class="done-card"><h1>Your order message is ready</h1>
+  <p>Your order message is ready in WhatsApp. Please press <b>Send</b> to submit your order. The seller will confirm availability and delivery details.</p>
+  <p class="muted">Your order is not submitted until you send the message. Reference: <b id="done-ref"></b></p>
+  <a class="btn primary" id="done-open" href="#" target="_blank" rel="noopener">Open WhatsApp again</a>
+  <button class="btn" id="done-edit">Edit order details</button>
+  <button class="btn ghost" id="done-home">Return to store</button></div>
+</section>
+</main>
+
+<footer class="foot"><span id="foot-name">StyleLoom</span> · Orders are confirmed by the seller on WhatsApp.</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Shopping cart"><div class="drawer-h"><h2>Your cart</h2><button class="icon-btn" id="cart-close" aria-label="Close cart">×</button></div><div id="cart-body"></div></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

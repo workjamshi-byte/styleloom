@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Optional: Custom 404 page redirect rule
+ErrorDocument 404 /not-found/
+
+# Or using explicit rewrite rule:
+# If the requested file or directory doesn't exist on server
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /not-found/ [L,R=302]
